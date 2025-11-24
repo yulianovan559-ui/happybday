@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu, Cinta Sejatiku</title>
+    <style>
+      * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    position: relative;
+}
+
+/* Animasi background hearts */
+body::before {
+    content: '💕 ❤ 💖 💗 💓 💕 ❤ 💖';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    font-size: 50px;
+    opacity: 0.05;
+    pointer-events: none;
+    word-spacing: 100px;
+    line-height: 150px;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.letter-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Header section dengan foto */
+.header-section {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    padding: 50px 30px 40px 30px;
+    text-align: center;
+    position: relative;
+}
+
+.photo-frame {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+.couple-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid white;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.frame-border {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 2px dashed rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.title {
+    font-size: 36px;
+    color: #fff;
+    margin-bottom: 10px;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.95);
+    font-style: italic;
+}
+
+/* Letter content */
+.letter-content {
+    padding: 50px 60px;
+    background: linear-gradient(to bottom, #ffffff 0%, #fff5f7 100%);
+}
+
+.greeting {
+    margin-bottom: 30px;
+}
+
+.greeting p {
+    font-size: 24px;
+    color: #ff6b9d;
+    font-weight: 600;
+    font-style: italic;
+}
+
+.main-text {
+    line-height: 2;
+    color: #333;
+}
+
+.main-text p {
+    margin-bottom: 25px;
+    font-size: 17px;
+    text-align: justify;
+    text-indent: 40px;
+}
+
+.closing-text {
+    font-weight: 600;
+    color: #ff6b9d;
+    margin-top: 35px !important;
+}
+
+/* Signature */
+.signature {
+    margin-top: 50px;
+    text-align: right;
+    padding: 30px;
+    background: rgba(255, 107, 157, 0.05);
+    border-radius: 15px;
+    border-left: 4px solid #ff6b9d;
+}
+
+.sign-text {
+    font-size: 16px;
+    color: #666;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.name {
+    font-size: 22px;
+    color: #ff6b9d;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.date {
+    font-size: 14px;
+    color: #999;
+    font-style: italic;
+}
+
+/* Quotes section */
+.quotes-section {
+    margin-top: 40px;
+    display: grid;
+    gap: 20px;
+}
+
+.quote-box {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+    padding: 25px 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 107, 157, 0.2);
+    position: relative;
+}
+
+.quote-box::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 15px;
+    font-size: 60px;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: Georgia, serif;
+}
+
+.quote-box p {
+    font-size: 16px;
+    color: white;
+    font-style: italic;
+    text-align: center;
+    margin: 0;
+    line-height: 1.8;
+}
+
+/* Footer */
+.footer-section {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+    padding: 30px;
+    text-align: center;
+}
+
+.hearts-decoration {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 30px;
+}
+
+.hearts-decoration span {
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.hearts-decoration span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.hearts-decoration span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.hearts-decoration span:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+.hearts-decoration span:nth-child(5) {
+    animation-delay: 0.8s;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.2);
+    }
+    50% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+    
+    .letter-content {
+        padding: 30px 25px;
+    }
+    
+    .title {
+        font-size: 28px;
+    }
+    
+    .subtitle {
+        font-size: 16px;
+    }
+    
+    .couple-photo {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .greeting p {
+        font-size: 20px;
+    }
+    
+    .main-text p {
+        font-size: 15px;
+        text-indent: 25px;
+    }
+    
+    .signature {
+        padding: 20px;
+    }
+    
+    .name {
+        font-size: 18px;
+    }
+    
+    .quote-box {
+        padding: 20px;
+    }
+    
+    .quote-box p {
+        font-size: 14px;
+    }
+    
+    .hearts-decoration {
+        gap: 10px;
+        font-size: 25px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="letter-card">
+            <div class="header-section">
+                <div class="photo-frame">
+                    <img src="lucu.jpg" alt="Foto Kita" class="couple-photo">
+                    <div class="frame-border"></div>
+                </div>
+                <h1 class="title">Untuk Cinta Sejatiku</h1>
+                <p class="subtitle">Surat Untukmu, Sayang ❤</p>
+            </div>
+            <div class="letter-content">
+                <div class="greeting">
+                    <center>
+                    <p>Halo, Sayangku...</p>
+                    <p> WAKE UPPP BABYYYY! IT'S YOUR BIRTHDAY!!</p>
+                    </center>
+                </div>
+
+                <div class="main-text">
+                    <p>
+                        Sebelumnya lia minta maaf dulu sama kamu karena ngucapin ini terlambat, banyak hal yang terjadi sama lia sampai lia lupa ngucapin hari spesial kamu tapi kamu harus tau kalau lia ga pernah lupa sama hari spesial kamu sayang.
+                    </p>
+
+                    <p>
+                        to be honest, aku ga tau harus mulai cerpen panjang ini darimana sayang hihi!!
+i wanna hold ur face baby, aku mau ucapin selamat hari lahir dan selamat bertumbuh jauh lebih baik sayanganku kecintaanku, panjang umur, a wish for u on ur birthday, whatever u ask may u receive, whatever u seek may u find, whatever u wish may it be fulfilled on ur birthday and together,
+ i hope u will walk on this journey knowing that u belong babe, i hope even if things sometime do not go ur way u will stop trying, u will not give up on urself and on ur thoughest days, i hope u will reminding your self of this word "u deserve better, kamu layak dicintai dan dirayakan dalam hal apapun!!
+  aku sangat berharap dan berdoa untuk kamu, mudah mudahan kamu terus diberi kesehatan, berkelimpahan, dikelilingi orang orang yang baik dan bermanfaat, diberi kemudahan ditengah rasa sakitmu, rasa sulitmu, dan aku selalu berdoa mudahmudahan hatimu diberi kelapangan dan kesabaran atas hal apapun yang memberatkanmu, may allah grant u what ur heart truly desire, may allah make everything u want good for u, so that may accept all ur prayers and wishes babe
+thank u for accepting me with all my🤍🤍🤍
+                    </p>
+                    <p>
+                        Aku tidak tahu harus mulai dari mana, karena ada begitu banyak hal yang ingin aku sampaikan kepadamu. 
+                        Setiap hari bersamamu adalah anugerah yang selalu aku syukuri. Kamu adalah alasan di balik senyum-senyum 
+                        yang tanpa sadar muncul di wajahku, bahkan saat aku sedang sendiri.
+                    </p>
+
+                    <p>
+                        Terima kasih sudah menjadi seseorang yang selalu ada untukku, baik di saat senang maupun sedih. 
+                        Terima kasih untuk setiap pelukan hangatmu yang selalu membuatku merasa aman dan dilindungi. 
+                        Terima kasih untuk setiap kata-kata penyemangatmu yang selalu membuatku percaya bahwa aku bisa 
+                        melewati apapun selama kamu ada di sisiku.
+                    </p>
+
+                    <p>
+                        Kamu tahu tidak? Setiap kali aku melihat matamu, aku melihat masa depan yang indah bersamamu. 
+                        Setiap kali kamu tertawa, dunia terasa lebih berwarna. Dan setiap kali kamu memelukku, 
+                        rasanya seperti pulang ke rumah yang selama ini aku cari.
+                    </p>
+
+                    <p>
+                        Aku sadar bahwa kita tidak sempurna. Kita pernah bertengkar, pernah salah paham, dan pernah 
+                        membuat satu sama lain kecewa. Tapi justru di situlah aku belajar bahwa cinta sejati bukan 
+                        tentang menemukan orang yang sempurna, melainkan tentang belajar untuk terus mencintai meskipun 
+                        ada ketidaksempurnaan. Dan aku memilih untuk terus mencintaimu, hari ini, besok, dan selamanya.
+                    </p>
+
+                    <p>
+                        Kamu adalah rumah bagiku. Tempat di mana aku bisa menjadi diriku sendiri tanpa takut dihakimi. 
+                        Tempat di mana aku bisa tertawa lepas, menangis tanpa malu, dan berbagi segala hal tanpa khawatir. 
+                        Bersamamu, aku menemukan kedamaian yang selama ini aku cari.
+                    </p>
+
+                    <p>
+                        Aku berjanji akan selalu berusaha menjadi yang terbaik untukmu. Akan selalu ada untuk mendengarkan 
+                        setiap keluh kesahmu, menemanimu dalam setiap perjuanganmu, dan merayakan setiap keberhasilanmu. 
+                        Aku akan terus belajar untuk menjadi pasangan yang lebih baik, lebih pengertian, dan lebih sabar.
+                    </p>
+
+                    <p>
+                        Di setiap doa yang aku panjatkan, namamu selalu ada di dalamnya. Aku berdoa agar kita selalu 
+                        diberi kekuatan untuk saling mencintai, kesabaran untuk saling memahami, dan kebijaksanaan untuk 
+                        melewati setiap tantangan bersama-sama.
+                    </p>
+
+                    <p>
+                        Mungkin kata-kata ini tidak cukup untuk menggambarkan betapa besar cintaku padamu. Tapi aku ingin 
+                        kamu tahu bahwa kamu adalah yang terbaik yang pernah terjadi dalam hidupku. Kamu adalah cinta sejatiku, 
+                        sahabat terbaikku, dan masa depanku.
+                    </p>
+
+                    <p class="closing-text">
+                        Aku mencintaimu, kemarin, hari ini, dan selamanya. Terima kasih sudah memilih untuk mencintaiku dan 
+                        berbagi hidupmu denganku. Kamu adalah segalanya bagiku.
+                    </p>
+                </div>
+
+                <div class="signature">
+                    <p class="sign-text">Dengan cinta yang tulus,</p>
+                    <p class="name">Pacarku yang paling sayang ❤</p>
+                    <p class="date">23 November 2025</p>
+                </div>
+
+                <!-- Quotes section -->
+                <div class="quotes-section">
+                    <div class="quote-box">
+                        <p>"Kamu bukan hanya pacarku, tapi juga rumahku, sahabatku, dan masa depanku."</p>
+                    </div>
+                    <div class="quote-box">
+                        <p>"Bersamamu, aku menemukan arti dari kata 'selamanya'."</p>
+                    </div>
+                    <div class="quote-box">
+                        <p>"Cintaku padamu tidak akan pernah pudar, karena kamu adalah alasan aku percaya pada cinta sejati."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer-section">
+                <div class="hearts-decoration">
+                    <span>💕</span>
+                    <span>❤</span>
+                    <span>💖</span>
+                    <span>💗</span>
+                    <span>💕</span>
+                </div>
+            </div>
+        </div>
+    </div>
+<script>
+ setInterval(() => {
+if (Math.random() < 0.1) {
+createFloatingHearts();
+
+}
+
+}, 2000);
+</script>
+
+<audio id="bg-music" src="kasih.mp3" autoplay
+
+loop hidden></audio>
+<script>
+
+document.addEventListener('DOMContentLoaded',
+
+function () {
+
+const music = document.getElementById('bg-music');
+
+document.body.addEventListener('click', function
+
+() {
+
+music.play().catch(e => console.log ("Autoplay gagal:", e));
+
+}, {once: true });
+
+
+});
+
+
+</script>
+</body>
+</html>
